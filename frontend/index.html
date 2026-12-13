@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS Pro | Employee Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>EMS Pro</h2>
+        <p>Management Dashboard</p>
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#employees">Employees</a>
+            <a href="#employeeForm">Add Employee</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Employee Dashboard</h1>
+                <p>Manage your organization's employees</p>
+            </div>
+            <span class="admin">Admin</span>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Employees</p>
+                <h2 id="totalEmployees">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>IT Department</p>
+                <h2 id="itEmployees">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>HR Department</p>
+                <h2 id="hrEmployees">0</h2>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 id="formTitle">Add New Employee</h2>
+
+            <form id="employeeForm">
+                <input id="name" type="text"
+                    placeholder="Employee Name" required maxlength="100">
+
+                <input id="email" type="email"
+                    placeholder="Email Address" required maxlength="100">
+
+                <input id="phone" type="tel"
+                    placeholder="Phone Number" maxlength="15">
+
+                <input id="department" type="text"
+                    placeholder="Department" required maxlength="100">
+
+                <input id="salary" type="number"
+                    placeholder="Salary" min="0" step="0.01" required>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Add Employee</button>
+                    <button type="button" id="cancelBtn" hidden>Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card" id="employees">
+            <div class="table-heading">
+                <h2>Employee Records</h2>
+                <input type="search" id="search"
+                    placeholder="Search employees...">
+            </div>
+
+            <div id="message" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            EMS Pro | Employee Management System
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
